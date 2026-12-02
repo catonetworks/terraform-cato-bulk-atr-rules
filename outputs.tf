@@ -17,6 +17,6 @@ output "rule_ids" {
 }
 
 output "unordered_rules" {
-  description = "rules_in_sections rows excluded from cato_bulk_atr_move_rule (no managed section to order within)."
+  description = "rules_in_sections rows excluded from cato_bulk_app_tenant_restriction_move_rule (no managed section to order within)."
   value       = local.unordered_rules_data
 }

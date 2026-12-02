@@ -150,7 +150,7 @@ The final policy structure will be:
     └── My ATR Rule 2
 ```
 
-`cato_bulk_atr_move_rule` applies this ordering and **publishes** the policy —
+`cato_bulk_app_tenant_restriction_move_rule` applies this ordering and **publishes** the policy —
 the section/rule resources only save to the draft; without the move resource,
 applies never go live.
 
@@ -241,7 +241,7 @@ terraform plan
 ```
 
 Expect `N to import, 1 to add, 0 to change, 0 to destroy`. The "1 to add" is
-expected — it's `cato_bulk_atr_move_rule.all_atr_rules`, which **cannot be
+expected — it's `cato_bulk_app_tenant_restriction_move_rule.all_atr_rules`, which **cannot be
 imported** (the provider implements no `ImportState` for it; it's a
 plan-time ordering/publish resource with no independent API identity of its
 own) and is always created fresh on the first apply after an import. Any
@@ -279,7 +279,7 @@ catocli import atr_rules_to_tf config_data/all_atr_rules_and_sections.json \
 - `--module-name module.atr_rules`: The name of your Terraform module instance
 
 ```bash
-terraform plan   # expect: only cato_bulk_atr_move_rule to add
+terraform plan   # expect: only cato_bulk_app_tenant_restriction_move_rule to add
 ```
 
 </details>
@@ -332,7 +332,7 @@ If unintended changes are made directly to rules and sections in the Cato Manage
 ## Known Limitations
 
 - Ordering rows with `section_name: ""` are excluded from
-  `cato_bulk_atr_move_rule` and surfaced via the `unordered_rules` output;
+  `cato_bulk_app_tenant_restriction_move_rule` and surfaced via the `unordered_rules` output;
   their order is creation order only.
 - Run applies with `-parallelism=1` when several module instances share an
   account.
@@ -433,7 +433,7 @@ No modules.
 |------|------|
 | [cato_app_tenant_restriction_rule.rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/app_tenant_restriction_rule) | resource |
 | [cato_app_tenant_restriction_section.sections](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/app_tenant_restriction_section) | resource |
-| [cato_bulk_atr_move_rule.all_atr_rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/bulk_atr_move_rule) | resource |
+| [cato_bulk_app_tenant_restriction_move_rule.all_atr_rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/bulk_atr_move_rule) | resource |
 
 ## Inputs
 

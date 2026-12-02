@@ -3,7 +3,7 @@
 # Bulk-manages the Cato App Tenant Restriction (appTenantRestriction) policy
 # from one JSON export produced by `catocli export atr_rules`:
 #   sections[] / rules[] / rules_in_sections[] - flat policy, no sub-policies.
-# cato_bulk_atr_move_rule applies ordering and republishes.
+# cato_bulk_app_tenant_restriction_move_rule applies ordering and republishes.
 
 locals {
   atr_json = jsondecode(file("${var.atr_rules_json_file_path}"))
@@ -138,7 +138,7 @@ resource "cato_app_tenant_restriction_rule" "rules" {
 }
 
 # Ordering + republish on changes.
-resource "cato_bulk_atr_move_rule" "all_atr_rules" {
+resource "cato_bulk_app_tenant_restriction_move_rule" "all_atr_rules" {
   depends_on = [cato_app_tenant_restriction_section.sections, cato_app_tenant_restriction_rule.rules]
 
   section_data = local.move_section_data
